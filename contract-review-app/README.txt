@@ -16,9 +16,10 @@ WHAT IT DOES
   termination, confidentiality, IP, data, compliance, insurance, force majeure,
   assignment, disputes, boilerplate, execution and stamping, final output checks),
   plus type-specific modules.
-- Each check explains what to look for, why it matters, the red flags, the position
-  to push for on YOUR side (and what the other side will push for), jurisdiction
-  notes (India, England & Wales, US, EU, Singapore) and model comments.
+- 415 distinct checks. Each one explains what to look for, why it matters, the red
+  flags, the position to push for on YOUR side (and what the other side will push
+  for), jurisdiction notes (India, England & Wales, US, EU, Singapore) and model
+  comments.
 
 THE WORKFLOW (tabs across the top)
 1 Setup      Choose the contract type and our side; fill in the matter details.
@@ -35,7 +36,9 @@ THE WORKFLOW (tabs across the top)
              points. Copy it, download Word (.doc) or CSV, or print to PDF.
 Comment builder: turns your thoughts into a structured comment with an ask.
 Library: review method, "always flag" list, market ranges, glossary, jurisdiction
-notes, the contract-type index.
+notes, the contract-type index, and "Sources & research log": every research topic
+behind the latest update, what changed in the checklist, and links to the sources
+(the links need internet; the rest of the app does not).
 
 SAVING AND SHARING YOUR WORK
 - Reviews save automatically in your browser on this computer.
@@ -48,4 +51,5 @@ This is a structured checklist for training and review. It is not legal advice.
 Always follow the client's instructions and the firm's precedents. Check every legal
 point, especially recent developments and items marked "verify", against primary
 sources before advising. Market ranges are indicative only.
-Content reviewed: December 2026.
+Content reviewed: December 2026, with a structured web research sweep on
+10 December 2026 (42 topics, 162 sources; see Library > Sources & research log).

@@ -37,7 +37,7 @@
     ["Exit / transition / data return", /transition|exit (plan|assistance)|return of (customer |client )?data|export/i],
     ["Change control", /change (request|control|order)/i]
   ]);
-  var KW_COMMON = ["perpetual", "perpetuity", "indefinite", "irrevocabl", "survive", "indemnif", "hold harmless", "liquidated", "penalt", "sole discretion", "absolute discretion", "best efforts", "best endeavours", "ensure", "procure", "immediately", "forthwith", "promptly", "without delay", "at any time", "from time to time", "exclusiv", "non-compet", "solicit", "circumvent", "governed by", "exclusive jurisdiction", "arbitrat", "waive", "unlimited", "uncapped", "consequential", "deemed", "automatically renew", "auto-renew", "set-off", "set off", "assign", "change of control", "affiliate", "notwithstanding"];
+  var KW_COMMON = ["perpetual", "perpetuity", "indefinite", "irrevocabl", "survive", "indemnif", "hold harmless", "liquidated", "penalt", "sole discretion", "absolute discretion", "best efforts", "best endeavours", "ensure", "procure", "immediately", "forthwith", "promptly", "without delay", "at any time", "from time to time", "exclusiv", "non-compet", "solicit", "circumvent", "governed by", "exclusive jurisdiction", "arbitrat", "waive", "unlimited", "uncapped", "consequential", "deemed", "automatically renew", "auto-renew", "set-off", "set off", "assign", "change of control", "affiliate", "notwithstanding", "disabl", "self-help", "suspen", "privilege", "artificial intelligence", "machine learning", "abate", "disregard"];
 
   CR.KW_COMMON = KW_COMMON;
   CR.EXPECT_COMMON = [
@@ -135,7 +135,10 @@ CR.ref.escalate = [
   "IP ownership and assignment formalities",
   "Entire agreement clauses that supersede earlier NDAs, LOIs or side letters",
   "Representations the client must give about itself (confirm the facts with the client)",
-  "Anything that differs from the precedent or the client's standard"
+  "Anything that differs from the precedent or the client's standard",
+  "Any right for the counterparty to disable software or suspend a service without notice",
+  "Privileged material in a data room, or legal advice shared without a common interest agreement",
+  "Confidential Information that may be put into AI tools without no-training and no-retention terms"
 ];
 
 CR.ref.market = [
@@ -162,7 +165,9 @@ CR.ref.market = [
   ["SPA de minimis / basket / cap", "0.05–0.1% / 0.5–1% / 10–30% of value", "Fundamental warranties up to 100%"],
   ["Escrow / holdback", "5–15% of price", "12–24 months"],
   ["Delay LD cap (construction)", "5–20% of contract price", "Retention 5–10%; defects period 12–24 months"],
-  ["Commercial lease escalation (India)", "~5% p.a. or 15% every 3 years", "Security deposit often 3–12 months' rent"]
+  ["Commercial lease escalation (India)", "~5% p.a. or 15% every 3 years", "Security deposit often 3–12 months' rent"],
+  ["Data-breach super-cap", "A multiple of the general cap, or a fixed sum", "No single market figure; size it to data volume and regulatory exposure"],
+  ["Office lease lock-in (India)", "3–5 years (commonly cited)", "Exit notice after the lock-in commonly 3–6 months"]
 ];
 
 CR.ref.glossary = [
@@ -219,21 +224,34 @@ CR.ref.glossary = [
   ["Set-off", "Deducting amounts owed to you from amounts you owe."],
   ["Contra proferentem", "Ambiguity construed against the party relying on or drafting the clause."],
   ["Blue pencil", "Courts deleting (not rewriting) unenforceable parts of a clause."],
-  ["Stamp duty", "A tax on instruments; in India, unstamped documents are inadmissible in evidence until duty and penalty are paid."]
+  ["Stamp duty", "A tax on instruments; in India, unstamped documents are inadmissible in evidence until duty and penalty are paid."],
+  ["Materiality scrape", "An SPA clause that reads the warranties as if materiality qualifiers were deleted, for deciding breach, calculating losses, or both (single or double scrape)."],
+  ["Common interest privilege", "An exception to waiver that lets parties with a shared legal interest exchange privileged material; usually documented in a separate common interest agreement."],
+  ["Self-help / kill switch", "A licensor's contractual or technical ability to disable software without a court order."],
+  ["Group of companies doctrine", "Indian doctrine (Cox and Kings v SAP, 2023): a non-signatory group company can be bound by an arbitration agreement if conduct shows a common intention to bind it."],
+  ["Super-cap", "A separate, higher liability cap for specified risks, typically data protection, security and confidentiality breaches."],
+  ["Rent abatement", "Suspension or reduction of rent while the premises cannot be used."],
+  ["Non-disturbance (lender)", "Comfort from the landlord's mortgagee that the tenant's possession will be respected if the lender enforces its security."],
+  ["Special rights (SEBI)", "Rights given to particular shareholders of a listed company (nomination, veto, information, ROFR, tag); they need periodic shareholder approval under LODR Reg. 31B."],
+  ["Service-credit claim window", "The period within which a customer must claim an SLA credit; a missed window usually forfeits the credit."]
 ];
 
 CR.ref.jur = {
   IN: { name: "India", points: [
     "Indian Contract Act 1872: s.27 (restraint of trade void; exception for sale of goodwill), s.28 (restraints on legal proceedings and time limits; arbitration and bank guarantee exceptions), s.55 (time of essence), s.73–74 (damages; LDs = reasonable compensation), s.124–125 (indemnity), s.126–147 (guarantee; s.133 variation discharges surety), s.32/56 (force majeure / frustration).",
-    "Post-employment non-competes and non-solicits: void or high risk (Percept D'Mark 2006; Varun Tyagi v Daffodil, Delhi HC 2025). In-term restraints are generally fine.",
-    "Arbitration: Arbitration and Conciliation Act 1996; CORE v ECI SPIC (8 Nov 2024) bars unilateral appointments by interested parties; seat vs venue (BGS SGS Soma 2019); Indian parties may choose a foreign seat (PASL Wind 2021); s.29A timelines; In re Interplay (13 Dec 2023): unstamped agreements not void, stamping curable.",
+    "Post-employment non-competes and non-solicits: void or high risk (Percept D'Mark 2006; Varun Tyagi v Daffodil, Delhi HC 2025). In-term restraints are generally fine, and a reasonable minimum-service bond was upheld in Vijaya Bank v Narnaware (SC, 14 May 2025).",
+    "Arbitration: Arbitration and Conciliation Act 1996; CORE v ECI SPIC (8 Nov 2024) bars unilateral appointments by interested parties; seat vs venue (BGS SGS Soma 2019); Indian parties may choose a foreign seat (PASL Wind 2021); s.29A timelines; In re Interplay (13 Dec 2023): unstamped agreements not void, stamping curable. Cox and Kings v SAP (6 Dec 2023): group of companies doctrine for non-signatories. Gayatri Balasamy (30 Apr 2025): limited power to modify awards. The draft Amendment Bill 2024 had not been enacted as at Dec 2026.",
     "Courts: exclusive jurisdiction only among competent courts (ABC Laminart; Swastik Gases); Commercial Courts Act 2015 with mandatory pre-institution mediation (s.12A; Patil Automation 2022).",
     "Enforcement of foreign judgments: direct execution only from reciprocating territories (CPC s.44A: e.g. UK, Singapore, UAE, Hong Kong); otherwise a fresh suit (e.g. US judgments).",
-    "Stamp duty (state Stamp Acts; inadmissible until stamped, s.35 Indian Stamp Act) and registration (Registration Act s.17, 49; Maharashtra L&L s.55).",
+    "Stamp duty (state Stamp Acts; inadmissible until stamped, s.35 Indian Stamp Act) and registration (Registration Act s.17, 49; Maharashtra L&L s.55). The draft Indian Stamp Bill 2023 and the draft Registration Bill 2025 had not been enacted as at Dec 2026.",
+    "Evidence: Bharatiya Sakshya Adhiniyam 2023 from 1 Jul 2024; electronic records are proved under s.63 (formerly Evidence Act s.65B) with a certificate that includes the hash value.",
     "Data: DPDP Act 2023 plus DPDP Rules 2025 (notified Nov 2025; phased, most obligations from about May 2027; 72-hour detailed breach report); CERT-In 6-hour incident reporting; RBI payment-data localisation.",
-    "Tax: Income-tax Act 2025 in force from 1 Apr 2026 (TDS mainly in ss.392–393; update 1961 Act references in precedents); GST input-credit protections.",
+    "Tax: Income-tax Act 2025 in force from 1 Apr 2026 (TDS mainly in ss.392–393; update 1961 Act references in precedents); the MSE late-payment disallowance moves from s.43B(h) to s.37(2)(g); GST input-credit protections.",
     "Payments to MSEs: MSMED Act s.15–16 (45 days maximum; compound interest at 3× bank rate).",
-    "Labour Codes in force 21 Nov 2025 (wages definition, fixed-term gratuity after 1 year, contract labour duties; rules being notified).",
+    "Labour Codes in force 21 Nov 2025 (wages definition, fixed-term gratuity after 1 year, contract labour duties); final central rules reportedly notified in 2026, and state rules vary (verify).",
+    "Liquidated damages: s.74 allows reasonable compensation up to the stated sum. Recent Supreme Court decisions diverge on proof of loss (Thyssen Krupp, Feb 2025; Saisudhir Energy, 2026), so record the pre-estimate.",
+    "Listed companies: SEBI LODR Reg. 31B (shareholder special rights need a special resolution every 5 years) and Reg. 30A (disclosure of agreements affecting management or control).",
+    "Bank and NBFC suppliers: RBI Managing Risks in Outsourcing Directions 2025 (28 Nov 2025) replace the 2023 IT-outsourcing Master Direction; check the Direction for the entity type.",
     "Corporate: Companies Act ss.179–180, 185–186, 188; SHA terms must be in the Articles to bind the company (V.B. Rangaraj 1992); FEMA pricing and reporting; Press Note 3 for land-border investors; CCI deal value threshold over ₹2,000 crore (since 10 Sep 2024).",
     "Electronic signatures: IT Act s.10A valid, except First Schedule documents (PoAs, trusts, wills, immovable property sale, negotiable instruments other than cheques)."
   ] },
@@ -247,8 +265,10 @@ CR.ref.jur = {
     "Arbitration Act 2025 (in force 1 Aug 2025): law of the seat governs the arbitration agreement absent express choice.",
     "Limitation: 6 years for contracts, 12 years for deeds.",
     "Insolvency: ipso facto restrictions (Insolvency Act s.233B).",
-    "Restrictive covenants: enforceable if reasonable and protecting legitimate interests.",
-    "Employment Rights Act 2025: phased reforms; NDA restrictions on harassment and discrimination expected 2027 (verify commencement).",
+    "Restrictive covenants: enforceable if reasonable and protecting legitimate interests. The Department for Business and Trade consulted (Nov 2025–Feb 2026) on capping or banning employment non-competes; no legislation yet (verify).",
+    "Employment Rights Act 2025 (Royal Assent 18 Dec 2025): phased reforms; the harassment and discrimination NDA rule (new ERA 1996 s.202A) is expected in 2027 (verify). Already in force: Victims and Prisoners Act 2024 s.17 (from 1 Oct 2025) on NDAs and victims of crime.",
+    "Data (Use and Access) Act 2025: UK GDPR and PECR amendments commenced in stages from Aug 2025 (check the ICO for anything still pending).",
+    "Late payment: the Commercial Payments Bill (introduced May 2026) would cap payment terms at 60 days and make statutory interest non-excludable. Not yet law (verify).",
     "Failure-to-prevent offences: Bribery Act s.7; ECCTA 2023 failure to prevent fraud (from 1 Sep 2025)."
   ] },
   US: { name: "United States", points: [
@@ -256,7 +276,10 @@ CR.ref.jur = {
     "UCC Article 2 for goods (warranty disclaimers must be conspicuous; §2-316), Article 9 for secured transactions and receivables (§9-406 overrides anti-assignment).",
     "Gross negligence and wilful misconduct often cannot be exculpated (e.g. NY Kalisch-Jarcho).",
     "Lost profits may be direct damages (NY Biotronik 2014), so define exclusions precisely.",
-    "Non-competes: state law governs; California voids most (B&P §16600, §16600.5); the FTC rule was vacated and the FTC abandoned its appeals in Sep 2025.",
+    "Non-competes: state law governs; California voids most (B&P §16600, §16600.5); Florida's CHOICE Act (from 1 Jul 2025) strengthens enforcement for high earners; the FTC rule was vacated and the FTC abandoned its appeals in Sep 2025.",
+    "Delaware corporate: DGCL §122(18) (from 1 Aug 2024) validates stockholder governance agreements after Moelis; SB 21 (25 Mar 2025) added §144 safe harbours for controller transactions and narrowed §220 demands.",
+    "CCPA regulations effective 1 Jan 2026: automated decision-making rules (by 1 Jan 2027), risk assessments, and cybersecurity audits (first certifications from Apr 2028).",
+    "NLRB McLaren Macomb (2023) remains Board law on severance confidentiality and non-disparagement for non-supervisory employees; the General Counsel's guidance was rescinded in Feb 2025 (verify current status).",
     "Whistleblowing: SEC Rule 21F-17; DTSA immunity notice; Speak Out Act 2022.",
     "Jury waivers are common and must be conspicuous; specify the venue and consent to jurisdiction.",
     "Privacy: sectoral and state laws (CCPA/CPRA service-provider terms; HIPAA BAAs; GLBA).",
@@ -266,18 +289,20 @@ CR.ref.jur = {
   EU: { name: "European Union", points: [
     "GDPR: Art. 28 processor terms; Chapter V transfers (SCCs 2021/914); Art. 33 breach notification (72 hours to the authority).",
     "Data Act (Reg. 2023/2854): applicable from 12 Sep 2025; Art. 13 unfair B2B data-related terms (contracts after 12 Sep 2025; certain older long-term contracts from 12 Sep 2027); cloud switching rights, with switching charges abolished from 12 Jan 2027.",
-    "DORA (from 17 Jan 2025): Art. 30 mandatory ICT contract terms for financial entities.",
-    "AI Act (Reg. 2024/1689): phased obligations 2025–2027 (some deadlines proposed for deferral; verify).",
+    "DORA (from 17 Jan 2025): Art. 30 mandatory ICT contract terms for financial entities; subcontracting RTS (Reg. 2025/532) in force 22 Jul 2025.",
+    "EDPB Opinion 22/2024: controllers must be able to identify and verify sub-processors down the whole chain.",
+    "CSDDD as amended by Omnibus I (2026): companies with more than 5,000 employees and €1.5bn turnover; applies from 26 Jul 2029.",
+    "AI Act (Reg. 2024/1689): prohibited practices from Feb 2025, general-purpose AI from Aug 2025, Art. 50 transparency from Aug 2026; the 2026 Digital Omnibus deferred high-risk obligations to 2 Dec 2027 (Annex III) and 2 Aug 2028 (Annex I products) (verify).",
     "Competition: Art. 101 TFEU; VBER 2022/720 (until 31 May 2034).",
     "Commercial Agents Directive 86/653: mandatory indemnity or compensation for agents.",
     "Late Payment Directive 2011/7: B2B terms over 60 days only if expressly agreed and not grossly unfair.",
-    "Product Liability Directive (EU) 2024/2853 covers software; transposition by 9 Dec 2026.",
+    "Product Liability Directive (EU) 2024/2853 applies to products placed on the market after 9 Dec 2026; it covers software, and liability to injured persons cannot be excluded by contract.",
     "Software Directive Art. 6: decompilation for interoperability cannot be excluded."
   ] },
   SG: { name: "Singapore", points: [
     "Popular neutral seat for Asia-related arbitration; SIAC Rules 2025 effective 1 Jan 2025.",
     "Penalties: traditional Dunlop test retained (Denka Advantech v Seraya Energy [2020] SGCA 119).",
-    "Restraint of trade: enforceable if reasonable and protecting a legitimate interest.",
+    "Restraint of trade: enforceable if reasonable and protecting a legitimate interest; tripartite guidelines on restraint-of-trade clauses were expected in the second half of 2026 (publication not confirmed as at Dec 2026; check MOM).",
     "PDPA: breach notification to the PDPC within 3 calendar days of assessing a breach as notifiable.",
     "Judgments: India treats Singapore as a reciprocating territory (CPC s.44A)."
   ] }
@@ -285,4 +310,4 @@ CR.ref.jur = {
 
 CR.ref.vague = ["promptly", "immediately", "forthwith", "without delay", "without undue delay", "as soon as practicable", "as soon as reasonably practicable", "as soon as possible", "within a reasonable time", "reasonable time", "in a timely manner", "from time to time", "at any time", "in perpetuity", "perpetual", "perpetually", "indefinitely", "until terminated", "survive"];
 
-CR.ref.disclaimer = "General checklist for training and structured review. It is not legal advice and not a substitute for the client's instructions, the firm's precedents, or a specialist's judgment. Legal positions (especially recent developments and anything marked “verify”) must be checked against primary sources before advising. Market ranges are indicative only. Content reviewed December 2026.";
+CR.ref.disclaimer = "General checklist for training and structured review. It is not legal advice and not a substitute for the client's instructions, the firm's precedents, or a specialist's judgment. Legal positions (especially recent developments and anything marked “verify”) must be checked against primary sources before advising. Market ranges are indicative only. Content reviewed in December 2026, with a structured web research sweep on 10 December 2026 (see Library › Sources & research log).";

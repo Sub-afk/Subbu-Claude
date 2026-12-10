@@ -276,7 +276,7 @@
 
   /* ---------- LIBRARY ---------- */
   function renderLibrary() {
-    var tabs = [["method", "Review method"], ["escalate", "Always flag"], ["statuses", "Statuses"], ["market", "Market ranges"], ["glossary", "Glossary"], ["jur", "Jurisdictions"], ["types", "Contract types"], ["about", "About"]];
+    var tabs = [["method", "Review method"], ["escalate", "Always flag"], ["statuses", "Statuses"], ["market", "Market ranges"], ["glossary", "Glossary"], ["jur", "Jurisdictions"], ["types", "Contract types"], ["sources", "Sources & research log"], ["about", "About"]];
     var h = '<div class="subtabs">' + tabs.map(function (x) { return '<button data-lib="' + x[0] + '"' + (ui.libTab === x[0] ? ' class="active"' : "") + ">" + x[1] + "</button>"; }).join("") + "</div>";
     var L = ui.libTab;
     if (L === "method") h += '<section class="card"><h2>How to review any contract</h2>' + CR.ref.method.map(function (s) { return "<h3>" + esc(s.h) + "</h3><p>" + esc(s.b) + "</p>"; }).join("") + "</section>";
@@ -286,7 +286,12 @@
     if (L === "glossary") h += '<section class="card"><h2>Glossary</h2><input id="gl-q" type="search" placeholder="Filter terms…"><dl class="gloss">' + CR.ref.glossary.map(function (x) { return '<div class="g"><dt>' + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl></section>";
     if (L === "jur") h += Object.keys(CR.ref.jur).map(function (k) { var j = CR.ref.jur[k]; return '<section class="card"><h2>' + esc(j.name) + "</h2><ul>" + j.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></section>"; }).join("");
     if (L === "types") { var g = {}; CR.order.forEach(function (id) { var t = CR.types[id]; (g[t.group] = g[t.group] || []).push(t); }); h += Object.keys(g).map(function (gr) { return '<section class="card"><h2>' + esc(gr) + "</h2>" + g[gr].map(function (t) { var n = allItems(t).length; return '<div class="tp"><h3>' + esc(t.name) + ' <span class="muted small">(' + n + ' checks)</span></h3><p>' + esc(t.desc) + '</p><p class="muted small">' + t.mods.map(function (m) { return esc(CR.mods[m].title); }).join(" · ") + '</p><button class="sm" data-act="use-type" data-type="' + t.id + '">Use for current review</button></div>'; }).join("") + "</section>"; }).join(""); }
-    if (L === "about") { var total = Object.keys(CR.mods).reduce(function (a, k) { return a + CR.mods[k].items.length; }, 0); h += '<section class="card"><h2>About this toolkit</h2><p>' + CR.order.length + " contract types · " + Object.keys(CR.mods).length + " modules · " + total + ' distinct checks. Works offline; no data leaves your computer. Reviews are stored in this browser’s local storage; export them to back up or share.</p><p class="disclaimer">' + esc(CR.ref.disclaimer) + "</p></section>"; }
+    if (L === "sources" && CR.ref.sources) {
+      var S = CR.ref.sources, nLinks = S.groups.reduce(function (a, g) { return a + g.links.length; }, 0), nChg = S.groups.filter(function (g) { return g.status === "changed"; }).length;
+      h += '<section class="card"><h2>Sources &amp; research log</h2><p>' + esc(S.method) + '</p><p class="muted small">Sweep date: ' + esc(S.date) + " · " + S.groups.length + " topics · " + nLinks + " sources · " + nChg + ' topics led to changes in the checklist</p><p class="disclaimer">' + esc(S.caveat) + '</p><input id="src-q" type="search" placeholder="Filter topics or sources…"></section>';
+      h += S.groups.map(function (g) { return '<section class="card src"><h3>' + esc(g.topic) + ' <span class="src-pill ' + (g.status === "changed" ? "chg" : "ok") + '">' + (g.status === "changed" ? "Updated in app" : "Confirmed, no change") + "</span></h3><p>" + esc(g.found) + '</p><p class="muted small"><b>Where:</b> ' + esc(g.where) + '</p><ul class="src-links">' + g.links.map(function (l) { return '<li><a href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + "</a></li>"; }).join("") + "</ul></section>"; }).join("");
+    }
+    if (L === "about") { var total = Object.keys(CR.mods).reduce(function (a, k) { return a + CR.mods[k].items.length; }, 0); h += '<section class="card"><h2>About this toolkit</h2><p>' + CR.order.length + " contract types · " + Object.keys(CR.mods).length + " modules · " + total + ' distinct checks. Works offline; no data leaves your computer.' + (CR.ref.sources ? ' Research sweep: ' + esc(CR.ref.sources.date) + ' (' + CR.ref.sources.groups.length + ' topics; see Sources &amp; research log).' : '') + ' Reviews are stored in this browser’s local storage; export them to back up or share.</p><p class="disclaimer">' + esc(CR.ref.disclaimer) + "</p></section>"; }
     return h;
   }
 
@@ -318,6 +323,7 @@
     if (el.id === "scan-text") { ui.scanText = el.value; return; }
     if (el.id && el.id.indexOf("cb-") === 0) { $("#cb-out").textContent = buildComment(); return; }
     if (el.id === "gl-q") { var q2 = el.value.toLowerCase(); $all(".gloss .g").forEach(function (g) { g.style.display = g.textContent.toLowerCase().indexOf(q2) >= 0 ? "" : "none"; }); }
+    if (el.id === "src-q") { var q3 = el.value.toLowerCase(); $all(".src").forEach(function (c) { c.style.display = c.textContent.toLowerCase().indexOf(q3) >= 0 ? "" : "none"; }); }
   }
   function onChange(e) {
     var el = e.target;

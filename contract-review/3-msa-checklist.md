@@ -167,7 +167,7 @@ A confidentiality clause inside an MSA covers the same basics as an NDA, but it 
 
 - [ ] Anti-bribery (PCA India, FCPA, UK Bribery Act), sanctions, export control, modern slavery, ESG and code of conduct.
 - [ ] **Audit rights:** frequency, notice, cost allocation, scope.
-- [ ] Regulatory cooperation (for regulated customers: RBI outsourcing guidelines, SEBI, etc.).
+- [ ] Regulatory cooperation (for regulated customers: RBI outsourcing directions (2025), SEBI, etc.).
 
 ## §O. Force majeure
 
