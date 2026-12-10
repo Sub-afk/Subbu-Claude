@@ -100,6 +100,30 @@ If you can't fill in **Ask**, the comment isn't finished.
 > **Recommendation:** Limit Cl. 9 to contact **regarding the Transaction**; carve out ordinary-course and pre-existing relationships; cap at 12 months. On Cl. 9.3: delete it, or limit it to a transaction **introduced by the Advisor**, completed within 12 months.
 > **Ask (associate):** (a) Does the client have existing relationships with the Target or its key customers or suppliers? This determines how hard to push. (b) Fee clause: suggest we raise it with the client directly. Draft question: *"The NDA would make you liable for the Advisor's success fee if you do any deal with the Target without them, at any time. Are you aware of and comfortable with this?"*
 
+### <a id="nda-msa"></a>F. Earlier NDA wiped out by the MSA (commercial / MSA review)
+
+✗ **Weak:**
+> Cl. 25: Entire agreement. Standard.
+
+✓ **Strong:**
+> **Cl. 25 (Entire agreement) + Cl. 12.1 (definition of Confidential Information): Earlier NDA**
+> **Issue:** Cl. 25 supersedes "all prior agreements relating to the subject matter", which includes our client's NDA with [Supplier] dated [date]. Cl. 12.1 covers only information disclosed "under this Agreement". So the information our client shared during the RFP (system architecture, pricing, customer volumes) is protected by **neither** document once the MSA is signed.
+> **Risk:** Client loses confidentiality protection over its most sensitive pre-contract information.
+> **Recommendation:** Redlined cl. 12.1 to cover information disclosed "before or after the Effective Date, including under the NDA dated [date]". Also note the NDA was under English law with London courts, while the MSA is Indian law with arbitration. Folding everything into the MSA avoids two forums.
+> **Ask (associate):** Please confirm you're happy with this approach rather than keeping the NDA alive alongside the MSA.
+
+### G. Liability cap vs confidentiality (MSA)
+
+✗ **Weak:**
+> Cl. 18: Liability capped at fees paid in the previous 12 months. Indirect losses excluded.
+
+✓ **Strong:**
+> **Cl. 18: Limitation of liability (customer-side review)**
+> **Issue:** The cap (12 months' fees, roughly ₹40L on current SOWs) applies to **all** claims, including breach of confidentiality and data protection. Cl. 18.2 also excludes "loss of data" and "loss of business".
+> **Risk:** [Supplier] will host the client's customer data. A data breach could cost far more than ₹40L (regulatory penalties, notification costs, customer claims), and the exclusions remove the very losses a breach would cause.
+> **Recommendation:** Carve breach of confidentiality, breach of data protection and the IP indemnity out of the cap. Fallback: a separate super-cap (e.g. 3× annual fees). Delete "loss of data" from the exclusions, or limit it to data restoration costs.
+> **Ask (associate):** This is likely the main negotiation point. Do we know the client's risk appetite, or whether it has insurance cover? Suggested question for client: *"If [Supplier] leaked your customers' data, its liability would be capped at about ₹40L. Is that acceptable, or should we push for a higher limit for data breaches?"*
+
 ---
 
 ## §3. Writing questions for the client

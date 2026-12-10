@@ -89,9 +89,36 @@ Before reading, also confirm with the associate:
 
 ## §H. Confidentiality
 
-- [ ] Run the [NDA checklist §B–§G](2-nda-checklist.md) quickly: definition, exclusions, compelled disclosure, return/destroy.
-- [ ] **Survival period** after termination: stated? Perpetual? ⚑
-- [ ] Does an **earlier NDA** between the parties get superseded? Check that information already shared stays protected.
+A confidentiality clause inside an MSA covers the same basics as an NDA, but it sits inside an ongoing relationship. That raises extra issues.
+
+**Basics (quick run)**
+- [ ] Run the [NDA core checklist §B–§E, §G](2-nda-checklist.md) quickly: definition, exclusions, permitted use, compelled disclosure, return/destroy.
+- [ ] Is it **mutual**? In services deals, the customer usually discloses far more (its data, systems, business). A customer client should push for stronger protection of its own information.
+
+**Duration**
+- [ ] How long do obligations last: during the MSA term **plus** X years after termination? MSAs can run 3–5+ years with renewals, so "term + 5 years" can mean 10+ years. Is that acceptable? Perpetual? ⚑ Timeline Table.
+- [ ] Trade secrets and personal data: protected for as long as they remain so, or as the law requires?
+
+**Earlier NDA**
+- [ ] Is there an **earlier NDA** between the parties? Run [NDA checklist §M](2-nda-checklist.md) (NDA ↔ MSA interplay). In particular, check that information shared before the MSA stays protected after the entire agreement clause kicks in.
+
+**People and permitted disclosees**
+- [ ] Can the supplier share with **subcontractors, offshore affiliates, cloud hosts**? Only on a need-to-know basis, with written obligations at least as protective, and with the supplier **liable for them**?
+- [ ] Can the customer share with its **auditors, regulators, other suppliers** (e.g. a replacement supplier during exit)? A customer client needs this. ⚑
+
+**Overlap with data protection**
+- [ ] **Personal data** is usually covered by the DPA or data protection clause, not the confidentiality clause. Make sure the confidentiality **exclusions** (e.g. "publicly available", "already known") don't remove protection from personal data, and that the two clauses don't conflict on **deletion timelines** or **breach notification**.
+- [ ] **Customer data vs Confidential Information:** is customer data expressly treated as the customer's Confidential Information? Can the supplier use **aggregated or anonymised** data (see §G)?
+
+**End of the relationship**
+- [ ] **Return or destroy on termination** must fit with **exit and transition assistance** (§E). The customer needs its data back, in a usable format, *before* the supplier deletes it. Check the order and the timelines. ⚑ Timeline Table.
+
+**Remedies**
+- [ ] Is breach of confidentiality **inside or outside the liability cap** (§K)? Is it excluded from the "no indirect loss" exclusion? (The main loss from a leak is often classed as indirect, e.g. lost business, so the exclusion can make the clause toothless.) ⚑
+- [ ] Right to seek **injunctive relief** is preserved, even if disputes otherwise go to arbitration.
+
+**Publicity**
+- [ ] Can the supplier use the customer's name or logo, or publish a case study? Consent required?
 
 ## §I. Data protection & security
 
@@ -180,6 +207,8 @@ Before reading, also confirm with the associate:
 | **Termination ↔ Payment** | Does a customer convenience termination trigger an early-termination fee? Refund of prepaid fees? |
 | **Termination ↔ Exit** | Data return and transition assistance: timeline, cost, format? |
 | **MSA ↔ SOW** | Can a SOW override the cap or IP clause? Does the order of precedence allow it? |
+| **Earlier NDA ↔ MSA** | Does the entire agreement clause wipe out the NDA? Is information shared before the MSA still protected? Do law and forum match? (NDA §M) |
+| **Confidentiality ↔ Data protection** | Do the two clauses conflict on exclusions, deletion or breach notification? |
 | **Definitions ↔ Operative clauses** | Are defined terms used consistently ("Services" vs "Deliverables" vs "Work Product")? |
 | **Governing law ↔ Forum ↔ Enforcement** | Can a judgment or award be enforced where the counterparty's assets are? |
 

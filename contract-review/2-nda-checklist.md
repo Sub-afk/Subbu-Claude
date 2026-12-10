@@ -4,6 +4,21 @@ Use this in **Pass 3** (see [method](1-review-method.md)). For each item, tick i
 
 The positions below are **general market starting points** for use when there is no playbook. They are not rules. The client's instructions and the firm's precedent always override them. When you rely on one, say so: *"No precedent found; proposing [X] as a market position. Please confirm."*
 
+## How this file is organised: core + modules
+
+**Every NDA** gets the **core checklist**: §0, §A–§E, §G–§K. Then add the **module** that matches the document:
+
+| What you've been given | Typical context | Use |
+|---|---|---|
+| **One-way M&A / evaluation NDA** ("Evaluation Material", "Transaction", an advisor or banker involved) | Buyer receives target information in a sale process | Core + **§F (M&A module)** |
+| **Mutual commercial NDA** | Two companies exploring a partnership, vendor deal, JV, licensing, pilot | Core + **§L (commercial module)** |
+| **One-way commercial NDA** | Vendor receives customer info to scope a bid; customer receives supplier pricing or tech | Core + **§L** |
+| **NDA signed before, or alongside, an MSA** | Pre-contract discussions, then a services contract | Core + §L + **§M (NDA ↔ MSA module)** |
+| **Confidentiality clause inside an MSA** or other contract (no separate NDA) | Ongoing services relationship | [MSA checklist §H](3-msa-checklist.md) + **§M** |
+| Employee / consultant NDA | HR onboarding, contractor engagement | *Out of scope.* These raise different issues (IP assignment, employment law, restraint of trade). Ask the associate for the firm's form. |
+
+**How to tell them apart in 30 seconds:** look at the defined terms and the recitals. "Evaluation Material", "Transaction", "Target", a standstill or a no-contact clause means M&A. "Purpose" defined as "evaluating a potential business relationship", "Mutual", "each party as Discloser and Recipient" means commercial.
+
 ---
 
 ## §0. Which side are we on? (decide this first: it flips every position)
@@ -20,6 +35,11 @@ The positions below are **general market starting points** for use when there is
 | Governing law / forum | Client's home law and courts | Discloser's home law and courts |
 
 > **In your recent M&A NDA:** the client was the potential acquirer receiving information from a financial advisor (LLC) running a sale of a target. That makes the client the **Recipient** in a **unilateral** NDA. Every burden in the document falls on the client, so the default posture is to **narrow, time-limit and add carve-outs**.
+
+**If the NDA is MUTUAL**, your client is *both* discloser and recipient, so every clause cuts both ways. Ask:
+1. **Who will disclose more, and what kind of information?** (Ask the associate if it's unclear.) If the client mostly *discloses* (e.g. it's sharing its technology or customer data with a vendor), lean toward the discloser column. If it mostly *receives* (e.g. it's a vendor scoping a bid), lean toward the recipient column.
+2. **Can our client actually comply** with every recipient obligation? Mutual NDAs are often accepted without thinking because "it's the same for both", but the client has to live with them too (sharing with group companies, contractors, backups).
+3. **Is it really mutual?** Watch for "mutual" NDAs where the definitions, exclusions, residuals or remedies differ by party (e.g. only "Company's" information is covered by a broad definition, or only one party gets a residuals right). ⚑
 
 ---
 
@@ -74,7 +94,9 @@ The positions below are **general market starting points** for use when there is
 - [ ] Obligation to "cooperate in seeking a protective order": at **discloser's cost**, and only "reasonable" cooperation.
 - [ ] Disclose only the portion **legally required** (this is standard; accept it).
 
-## §F. M&A-specific clauses ⚑ (high-risk; never accept silently)
+## §F. MODULE: M&A-specific clauses ⚑ (high-risk; never accept silently)
+
+*Use for M&A / evaluation NDAs. For commercial NDAs, skip to §L. Do still scan for F1 and F2: non-solicits and no-contact clauses also turn up in commercial NDAs.*
 
 ### F1. Non-circumvention / no-contact
 *This was the key nuance in your NDA: the client must not go around the advisor LLC to the target.*
@@ -159,8 +181,86 @@ The positions below are **general market starting points** for use when there is
 
 ---
 
+## §L. MODULE: Commercial NDAs (mutual or one-way)
+
+*For NDAs between companies exploring a business relationship: vendor/customer, partnership, JV, licensing, pilot, distribution.*
+
+### L1. Purpose
+- [ ] Is "Purpose" defined, and does it match what will actually happen? "Evaluating a potential business relationship" is normal. But if the parties will **start doing work** (a pilot, a proof of concept, onboarding) under the NDA, the NDA is the wrong document. There's no scope, payment, IP or liability regime. ⚑ Flag: *"The parties appear to be starting a pilot. Should this be covered by a short pilot agreement or the MSA instead?"*
+- [ ] If the Purpose is too narrow, the client's own team may breach just by using the information internally to prepare (e.g. building a business case or pricing).
+
+### L2. What information, and how sensitive?
+- [ ] What will actually be shared: pricing, roadmaps, source code, customer lists, **personal data**, technical specifications, samples or prototypes? This drives how strict the NDA needs to be. Ask the associate if you don't know.
+- [ ] **Source code / trade secrets / highly sensitive data:** a short NDA with a 2-year term may not be enough for the discloser. Consider a longer period, or "while it remains a trade secret".
+- [ ] **Third-party information** (e.g. the client's customers' data): can the client even share it under its own contracts? Flag this.
+
+### L3. Term: two different clocks
+- [ ] **Disclosure period:** how long the parties can exchange information under the NDA (e.g. 1–2 years from signing).
+- [ ] **Confidentiality period:** how long the obligation lasts for each piece of information (e.g. 2–5 years from disclosure, or from expiry of the NDA).
+- [ ] Typical commercial ranges: 2–5 years (3 is common). Tech and trade secrets: longer, or until the information stops being a trade secret. **Perpetual for everything is still a flag** (see §C).
+- [ ] Either party can terminate on notice? (Normal for commercial NDAs, with obligations surviving for information already shared.)
+
+### L4. IP and product-development risk (important for tech clients)
+- [ ] **No licence:** sharing information grants no IP rights. Standard; it should be there.
+- [ ] **Independent development:** an express right to develop similar products independently, as long as the other party's information isn't used. Important if both parties work in the same space. Without it, the client risks claims that its own roadmap "used" the other party's information.
+- [ ] **No reverse engineering** of samples, prototypes or software. Discloser wants it; recipient should check it doesn't block normal testing within the Purpose.
+- [ ] **Residuals clause** (recipient can use ideas retained in unaided memory). It strongly favours the party that receives more, usually the bigger tech company. If the client is mainly the discloser: ⚑ resist.
+- [ ] **Feedback / suggestions clause:** one party can freely use any feedback the other gives. This can hand over the client's ideas for free. ⚑
+- [ ] **Freedom to assign personnel:** no restriction on which employees work on future projects. Recipient-friendly; check it.
+
+### L5. Hidden commercial terms (don't belong in an NDA)
+Search for these and flag every one. They change the NDA from "keep it secret" into a commercial restriction:
+- [ ] **Non-compete** or "shall not develop competing products". ⚑⚑
+- [ ] **Non-solicit** of employees or customers (see F2 for how to narrow it).
+- [ ] **Exclusivity**: "will not discuss with other vendors or partners". ⚑
+- [ ] **Most-favoured pricing**, minimum commitments, or "agreement to agree".
+- [ ] **Publicity:** no announcement of the discussions or the relationship. Usually fine; make it mutual.
+- [ ] **Indemnity** or liquidated damages (see §I).
+
+### L6. Practical compliance for the client
+- [ ] Can the client share with **contractors, consultants, outsourced IT, cloud providers**? If "Representatives" covers only employees, the client may breach just by using its normal suppliers. ⚑
+- [ ] Group companies / affiliates: can the client share within its group?
+- [ ] **Export control** language (for technical data). Note it if present.
+
+---
+
+## §M. MODULE: NDA ↔ MSA interplay (when an NDA comes before, or alongside, an MSA)
+
+This is a very common situation: the parties sign an NDA to explore the deal, then sign an MSA (which has its own confidentiality clause). **Two documents now cover the same information,** and they often don't line up. Check these points whenever you see both, or whenever an MSA mentions an earlier NDA.
+
+### M1. What happens to the NDA when the MSA is signed?
+Find the MSA's **entire agreement** clause and its **confidentiality** clause, then work out which of these four outcomes applies:
+
+| Outcome | Wording that causes it | Risk | Fix |
+|---|---|---|---|
+| **NDA superseded, and pre-MSA information falls through the gap** | MSA's entire agreement clause "supersedes all prior agreements… relating to its subject matter", and the MSA's definition of Confidential Information covers only information disclosed "under this Agreement" or "after the Effective Date" | Information shared during negotiations (pricing, architecture, data) is **no longer protected** by either document ⚑⚑ | MSA definition covers information disclosed "**before or after the Effective Date, including under the NDA dated [ ]**" |
+| **NDA superseded, pre-MSA information carried over** | As above, but the MSA expressly picks up NDA information | None, provided the MSA terms are acceptable | Accept, with reason |
+| **NDA continues alongside the MSA** | No supersession; the MSA is silent about the NDA | Two regimes with different terms, exclusions, **governing law and forum** for the same information | State which document governs; ideally fold everything into the MSA |
+| **NDA expired before the MSA was signed** | NDA had a short disclosure period; negotiations ran long | Information shared in the gap is unprotected | Have the MSA cover it expressly, or extend the NDA |
+
+### M2. Conflicts between the two documents
+Put the NDA and the MSA confidentiality clause **side by side** and compare:
+- [ ] **Definition** of Confidential Information (and the exclusions)
+- [ ] **Duration** and survival (e.g. NDA: 2 years; MSA: perpetual, or "term + 3 years")
+- [ ] **Permitted disclosees** (the MSA may allow subcontractors; the NDA may not)
+- [ ] **Return / destroy** timing
+- [ ] **Remedies and liability:** is a confidentiality breach **inside the MSA's liability cap** while the NDA was uncapped? This is a big difference. ⚑
+- [ ] **Governing law and forum:** e.g. NDA under English law with London courts, MSA under Indian law with arbitration in Mumbai. A dispute about the same information could end up in **two forums**. ⚑
+- [ ] **Parties:** was the NDA signed by the same legal entities as the MSA? (Often it was a different affiliate.)
+
+**Model comment:** see [comment templates §2F](4-comment-templates.md#nda-msa).
+
+### M3. NDAs signed alongside an MSA
+- [ ] **Individual NDAs for the supplier's personnel** (common in banking and regulated sectors): are they consistent with the MSA? Does the supplier remain liable for its staff anyway?
+- [ ] **Subcontractor flow-down:** the MSA should require subcontractors to sign confidentiality terms at least as protective as the MSA.
+- [ ] **SOWs or order forms** with their own confidentiality wording: does the MSA's order of precedence say which wins?
+
+---
+
 ## Quick "red flag" scan (do this in the first 5 minutes)
 
 Search the document (Ctrl+F) for these words. Every hit gets looked at:
 
 `perpetual` · `indefinitely` · `survive` · `indemnif` · `liquidated` · `fee` · `commission` · `compensation` · `solicit` · `circumvent` · `contact` · `hire` · `standstill` · `exclusiv` · `affiliate` · `best efforts` · `immediately` · `promptly` · `forthwith` · `sole discretion` · `irrevocabl` · `governed by` · `jurisdiction` · `arbitration` · `waive`
+
+Commercial NDAs, also search: `compet` · `residual` · `feedback` · `suggestion` · `reverse engineer` · `licen` · `supersede` · `entire agreement` · `prior agreement`
